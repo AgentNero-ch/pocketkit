@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PocketKit is a privacy-first everyday toolkit that runs entirely in your browser.">
+    <meta name="theme-color" content="#315f72">
+    <title>PocketKit - Private Everyday Tools</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <a class="brand" href="#" aria-label="PocketKit home">
+          <img src="assets/icon.svg" width="36" height="36" alt="">
+          <span>PocketKit</span>
+        </a>
+        <p>Private, offline browser tools for daily work.</p>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" id="installButton" type="button" hidden title="Install app" aria-label="Install app">
+          <span aria-hidden="true">+</span>
+        </button>
+        <a class="source-link" href="https://github.com/your-org/pocketkit" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="Tools">
+        <label class="search-label" for="toolSearch">Search tools</label>
+        <input id="toolSearch" class="search-input" type="search" placeholder="Search tools">
+        <nav class="tool-list" id="toolList" aria-label="Tool list"></nav>
+      </aside>
+
+      <section class="workspace" aria-live="polite">
+        <div class="tool-heading">
+          <div>
+            <p class="eyebrow" id="activeCategory">Text</p>
+            <h1 id="activeTitle">Text Cleaner</h1>
+          </div>
+          <p id="activeDescription">Clean, normalize, sort, and deduplicate text without uploading it anywhere.</p>
+        </div>
+
+        <section class="tool-panel is-active" data-tool-panel="text">
+          <div class="split">
+            <label class="field">
+              <span>Input</span>
+              <textarea id="textInput" spellcheck="false" placeholder="Paste text here"></textarea>
+            </label>
+            <label class="field">
+              <span>Output</span>
+              <textarea id="textOutput" spellcheck="false" readonly></textarea>
+            </label>
+          </div>
+          <div class="toolbar">
+            <button type="button" data-text-action="trim">Trim lines</button>
+            <button type="button" data-text-action="spaces">Collapse spaces</button>
+            <button type="button" data-text-action="lower">lowercase</button>
+            <button type="button" data-text-action="upper">UPPERCASE</button>
+            <button type="button" data-text-action="title">Title Case</button>
+            <button type="button" data-text-action="sort">Sort lines</button>
+            <button type="button" data-text-action="unique">Remove duplicates</button>
+            <button type="button" data-copy-target="textOutput">Copy</button>
+          </div>
+          <div class="stats" id="textStats"></div>
+        </section>
+
+        <section class="tool-panel" data-tool-panel="json">
+          <div class="split">
+            <label class="field">
+              <span>JSON</span>
+              <textarea id="jsonInput" spellcheck="false" placeholder='{"hello":"world"}'></textarea>
+            </label>
+            <label class="field">
+              <span>Result</span>
+              <textarea id="jsonOutput" spellcheck="false" readonly></textarea>
+            </label>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="formatJson">Format</button>
+            <button type="button" id="minifyJson">Minify</button>
+            <button type="button" data-copy-target="jsonOutput">Copy</button>
+          </div>
+          <p class="status" id="jsonStatus">Waiting for JSON input.</p>
+        </section>
+
+        <section class="tool-panel" data-tool-panel="qr">
+          <div class="grid-two">
+            <label class="field">
+              <span>Text or URL</span>
+              <textarea id="qrInput" spellcheck="false" placeholder="https://example.com"></textarea>
+            </label>
+            <div class="qr-box">
+              <canvas id="qrCanvas" width="560" height="360" aria-label="Generated share card"></canvas>
+              <div class="toolbar">
+                <button type="button" id="downloadQr">Download PNG</button>
+              </div>
+            </div>
+          </div>
+          <p class="status" id="qrStatus">Enter text to generate a share card.</p>
+        </section>
+
+        <section class="tool-panel" data-tool-panel="password">
+          <div class="controls-grid">
+            <label class="field compact">
+              <span>Length</span>
+              <input id="passwordLength" type="number" min="8" max="80" value="18">
+            </label>
+            <label class="check"><input id="includeUpper" type="checkbox" checked> Uppercase</label>
+            <label class="check"><input id="includeLower" type="checkbox" checked> Lowercase</label>
+            <label class="check"><input id="includeNumbers" type="checkbox" checked> Numbers</label>
+            <label class="check"><input id="includeSymbols" type="checkbox" checked> Symbols</label>
+          </div>
+          <div class="result-line">
+            <output id="passwordOutput" aria-live="polite"></output>
+            <button type="button" data-copy-target="passwordOutput">Copy</button>
+          </div>
+          <div class="meter" aria-label="Password strength">
+            <span id="passwordMeter"></span>
+          </div>
+          <div class="toolbar">
+            <button type="button" id="generatePassword">Generate</button>
+          </div>
+          <p class="status" id="passwordStatus"></p>
+        </section>
+
+        <section class="tool-panel" data-tool-panel="units">
+          <div class="controls-grid">
+            <label class="field compact">
+              <span>Category</span>
+              <select id="unitCategory">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+                <option value="data">Data size</option>
+              </select>
+            </label>
+            <label class="field compact">
+              <span>Value</span>
+              <input id="unitValue" type="number" value="1" step="any">
+            </label>
+            <label class="field compact">
+              <span>From</span>
+              <select id="unitFrom"></select>
+            </label>
+            <label class="field compact">
+              <span>To</span>
+              <select id="unitTo"></select>
+            </label>
+          </div>
+          <div class="big-result" id="unitResult"></div>
+        </section>
+
+        <section class="tool-panel" data-tool-panel="color">
+          <div class="grid-two">
+            <label class="field compact">
+              <span>HEX color</span>
+              <input id="colorInput" type="text" value="#315f72" placeholder="#315f72">
+            </label>
+            <div class="color-preview" id="colorPreview" aria-label="Color preview"></div>
+          </div>
+          <div class="output-list" id="colorOutput"></div>
+        </section>
+
+        <section class="tool-panel" data-tool-panel="time">
+          <div class="controls-grid">
+            <label class="field compact">
+              <span>Unix timestamp</span>
+              <input id="timestampInput" type="number" step="1">
+            </label>
+            <button type="button" id="nowTimestamp">Now</button>
+          </div>
+          <div class="output-list" id="timeOutput"></div>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

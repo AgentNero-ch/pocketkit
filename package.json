@@ -1,0 +1,20 @@
+{
+  "name": "pocketkit",
+  "version": "0.1.0",
+  "description": "A privacy-first, offline everyday toolkit that runs entirely in your browser.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/dev-server.mjs",
+    "check": "node scripts/check-files.mjs"
+  },
+  "keywords": [
+    "offline",
+    "privacy",
+    "tools",
+    "pwa",
+    "productivity",
+    "open-source"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "PocketKit",
+  "short_name": "PocketKit",
+  "description": "A privacy-first everyday toolkit that runs entirely in your browser.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#f7f3ea",
+  "theme_color": "#315f72",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
